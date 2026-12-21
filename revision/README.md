@@ -102,15 +102,58 @@ python revision/benchmark_vertex_causes.py --out "$OUT/vertex"
 python revision/benchmark_onaka.py --out "$OUT/onaka"
 ```
 
+## Interoute and UsCarrier
+
+Download the original GraphML files from the [Internet Topology Zoo](https://github.com/sk2/topologyzoo). Use the comparison environment above. Both scripts check the following SHA-256 values before reading the graphs.
+
+| Graph | SHA-256 |
+|---|---|
+| Interoute | `686b62be4bf07fe0b3d891527dd1a34708b2587c2c00a3d22a8ed84a1e952c59` |
+| UsCarrier | `a16111b4f40c088780f1da21d260084ab33b130891b7a0f8802f7412b3ee7d82` |
+
+```sh
+for graph in Interoute UsCarrier; do
+    curl -fL "https://raw.githubusercontent.com/sk2/topologyzoo/master/sources/$graph.graphml" -o "$OUT/$graph.graphml"
+done
+python revision/benchmark_topologies.py --graphs "$OUT" --verify "$B/Topologies"
+python revision/check_topologies.py --graphs "$OUT" --trials "$B/Topologies/trials.jsonl" --out "$OUT/check"
+```
+
+The first command after the downloads verifies the source, ordered inputs, query sequence, trial list and medians. The second reconstructs the instances directly from XML, finds the terminals by breadth-first search and uses a rational assignment tree to check both outputs. The 101 calls per input include the nominal rates twice. The reported errors use binary64 rounded reference values.
+
+Remove loops and merge duplicate undirected edges. Sort vertex identifiers as strings. Use the first pair at maximum hop distance, n101 and n79 on Interoute, n102 and n12 on UsCarrier. For each vertex of degree at least two, take the first two incident links in lexicographic order of sorted endpoint pairs. Use all such vertices or the six at zero-based indices floor(j n / 6) for j from 0 to 5 among the n eligible vertices. The residual failure and cause rates start at 0.005. The sweep uses the distinct multipliers listed under Table 1.
+
+The link order depends only on the graph. Start with all singleton vertex orders. At each step extend a prefix by one adjacent vertex outside it. Rank prefixes by the largest number of outside neighbours seen so far, then by the sum over steps of two raised to that number at each step, then by the identifier sequence. Keep the best prefix per vertex set and the first 128 overall. Sort links by the earlier and then the later endpoint in the final order.
+
+To time the four inputs again, use a fresh output directory.
+
+```sh
+python revision/benchmark_topologies.py --graphs "$OUT" --out "$OUT/topologies"
+python revision/benchmark_topologies.py --graphs "$OUT" --verify "$OUT/topologies"
+python revision/check_topologies.py --graphs "$OUT" --trials "$OUT/topologies/trials.jsonl" --out "$OUT/recheck"
+```
+
+Each solver runs three times on one core. The 18 s limit includes input preparation and ordering. The reported times begin with solver construction. Separate and MX are run only for six causes because the other cases exceed five million assignments. A timeout is recorded at the last stage reached.
+
 ## Caribbean study
 
-Section 5 requires authorised access to the exact `catalog_facts.json` extract identified in [input_hashes.json](input_hashes.json). It records region bounds, landing identifiers, names, countries and coordinates, and cable identifiers, names, service years, planning status and landing memberships. A current map download cannot replace this snapshot. The storm file follows the [NOAA/NHC HURDAT2 specification](https://www.nhc.noaa.gov/data/hurdat/hurdat2-format-atl-1851-2021.pdf) [21].
+Section 5 uses the 30 October 2026 extract from TeleGeography’s *Submarine Cable Map*, [submarinecablemap.com](https://www.submarinecablemap.com/) [22]. Reproduction requires authorised access to the exact `catalog_facts.json` file identified in [input_hashes.json](input_hashes.json). It records region bounds, landing identifiers, names, countries and coordinates, and cable identifiers, names, service years, planning status and landing memberships. A current map download cannot replace this snapshot. The storm file follows the [NOAA/NHC HURDAT2 specification](https://www.nhc.noaa.gov/data/hurdat/hurdat2-format-atl-1851-2021.pdf) [21].
 
 Set `FACTS` to the original extract and `WORK` to a new private directory, both outside the repository. The driver checks both input hashes and builds the network and exposures. It compares all 30 designs under joint weather (540 checks against conditioning on footprints) and independent weather (540 checks against the assignment circuit with matched marginal probabilities).
 
 ```sh
 python revision/verify_caribbean.py --facts "$FACTS" --work "$WORK"
 ```
+
+From the repository root, repeat the selection among all 30 designs at nominal rates for the six-hour schedule, its two 12-hour subsamples and the three-hour schedule with interpolated midpoints.
+
+```sh
+python revision/audit_cadence_reselection.py --work "$WORK"
+python revision/check_reselection.py --work "$WORK" --jobs 3
+python revision/slot_detail.py --work "$WORK" --wind 50 --phase 00
+```
+
+In `$WORK/tables`, `cadence_reselection.csv` gives the held-out gaps in percentage points before and after reselection, including ranges over training ties. The lowest identifier within an absolute outage tolerance of 10⁻¹² breaks ties. The second script checks 24 exposure catalogues and 1,440 probability pairs, including the nominal six-hour cases. The last script gives the contributions of individual slots to the 50 kt gap at 00/12 UTC.
 
 The private directory contains `checks.json`, the analysis tables and both figures. Keep the directory private. Run the following commands there for the Section 5.5 timings, layout diagnostics and hazard placement.
 
