@@ -1,0 +1,26 @@
+{
+  "attempts": [
+    {
+      "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+      "final_url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+      "status": 200,
+      "content_type": "text/plain; charset=UTF-8",
+      "last_modified": "Wed, 30 Sep 2026 18:37:36 GMT",
+      "retrieved_utc": "2026-10-31T16:16:43.944312+00:00",
+      "bytes": 7071568,
+      "sha256": "75202780ce56c8458f16fbef5fb8a026b99b00878dbb95c458211b3e6ef125b4",
+      "local_path": "data/hurdat_v3/source/hurdat2-1851-2025-092326.txt"
+    }
+  ],
+  "selected": {
+    "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+    "final_url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+    "status": 200,
+    "content_type": "text/plain; charset=UTF-8",
+    "last_modified": "Wed, 30 Sep 2026 18:37:36 GMT",
+    "retrieved_utc": "2026-10-31T16:16:43.944312+00:00",
+    "bytes": 7071568,
+    "sha256": "75202780ce56c8458f16fbef5fb8a026b99b00878dbb95c458211b3e6ef125b4",
+    "local_path": "data/hurdat_v3/source/hurdat2-1851-2025-092326.txt"
+  }
+}

@@ -1,0 +1,5 @@
+layout,rational_R,rational_U,binary64_R,binary64_U,rational_conditional_rows_checked
+worked_bisected,451/500,49/500,0.9019999999999999,0.098,41
+minfill_first,451/500,49/500,0.9019999999999999,0.098,37
+minfill_lca,451/500,49/500,0.9020000000000001,0.098,61
+minfill_root,451/500,49/500,0.9020000000000001,0.098,61

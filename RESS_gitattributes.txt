@@ -1,0 +1,2 @@
+# Preserve the recorded byte checksums on checkout.
+* -text

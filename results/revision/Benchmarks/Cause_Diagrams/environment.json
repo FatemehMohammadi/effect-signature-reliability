@@ -1,0 +1,34 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "cores": [
+    6
+  ],
+  "networkx": "3.4.2",
+  "dd": "0.6.0",
+  "cudd": "3.0.0",
+  "timeout_s": 18,
+  "address_space_mib": 2048,
+  "replicates": 3,
+  "abilene_sha256": "cfe93d6f1f07d6f0cc8c3d602172bdd25c0db800faf8ca407735fba54060fff9",
+  "sha256": {
+    "data/span12/grid_h3_c24_span12.json": "fa8592cbf73e266f47339436f8544e58a1511e478015c2fae9f77f373c2ab6e9",
+    "revision/benchmark_diagrams.py": "013c922976c8d2d4672256a6bb2240c5df9c41404911852e303a893914598788",
+    "revision/benchmark_exact.py": "3f4358bb3f0e0ba3329c545a669c1c8a0a4f5745d2513f8ebb6dd49b4568505c",
+    "revision/cause_diagrams.py": "8c9c9b814c72d95da67d8aa5a8ee7f8731ea58bff24c885dc8e582e3e85529e2",
+    "revision/check_xing.py": "5da92679e409430b27c0f3e7ea2ca32a1553ec40a0d768cefa3298f0f7d77169",
+    "src/baselines.py": "8368b9f45b5bd9df66ac519c5a4c916d945df428e5e2f32de1cd33b81b0e5458",
+    "src/benchmark_families_v2.py": "666e0190d8ef6860d8c98b028ac4c875ec81f318749b0430bd2b925ee420e773",
+    "src/branch_effects.py": "01df3b4527bf13237320320fc9d26669e6c9a7228782475a8e76e92bf7932435",
+    "src/engine.py": "5a2b6be7743ecd0685ed6b47c0ced94b462f854f04b9176c81a7ff14abdaa710",
+    "src/families.py": "dbf8cd63a9d88a83f7615e2ff98ef853d87a9f9647d35f4700d808ada3d0b2a0",
+    "src/hazard_hosting.py": "be5dcb997ea75412d49ab5dbf292bbb18a6f7883b56e1d15ec1333cac1c66984",
+    "src/hurdat_scenarios.py": "846caea96c065aa507d3b9e14f62fc834a674cca4a8198e4b050f72f8084ed3c",
+    "src/model.py": "41d45aabac98447b52b806fb13218e2f28663f155324e0e872e5c8f7a5ae0500",
+    "src/realistic_cases.py": "6e2ecdc40e36d598fa17ae732239cdaef6fb5dbbe087c2e9c091925dcc056e0a",
+    "src/scenario_queries.py": "e693b382fd388d49c0e1c3757ed4d4a189a056dee9af6e6e63f49ceddc21b816",
+    "src/theory_examples.py": "760df4aa0dfbd789ee26664c40a6d3c02514a82dc2403ca0b5802ecf343caa19",
+    "src/tree_engine.py": "cf959fc50757d58881ae680c2f3e0c048c35389f7ec30e341af4c7f6c9ed30ce"
+  },
+  "cpu": "AMD EPYC 9V74 80-Core Processor"
+}
